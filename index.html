@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old Wilsonians Sports Club — booking prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFCF4;
+  --wash:#FAF2DC;
+  --gold:#C9A227;
+  --gold-deep:#A8871B;
+  --gold-soft:#F2E4B4;
+  --ink:#221F18;
+  --ink-2:#5E5849;
+  --ink-3:#8C8571;
+  --line:#E6DFC9;
+  --board:#2B2720;
+  --board-2:#3A352B;
+  --board-line:#4A4437;
+  --free:#3F6B4A;
+  --free-bg:#E9F1E9;
+  --taken:#F0EADB;
+  --cricket:#3E6B48;
+  --football:#2F5D7C;
+  --tennis:#A65A38;
+  --padel:#2E7C7C;
+  --squash:#6B5A86;
+  --netball:#96606D;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Karla',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:16px;line-height:1.55;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold-deep);outline-offset:2px;border-radius:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- masthead ---------- */
+.masthead{background:var(--paper);border-bottom:1px solid var(--line)}
+.masthead .wrap{display:flex;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px}
+.crest{width:46px;height:52px;flex:0 0 auto}
+.wordmark{line-height:1.15}
+.wordmark .a{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.01em;display:block}
+.wordmark .b{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);display:block}
+.masthead .spacer{flex:1}
+.mast-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--ink);color:var(--paper);border:0;cursor:pointer;
+  padding:10px 16px;border-radius:2px;font-weight:700;font-size:14px;
+}
+.mast-cta:hover{background:var(--gold-deep)}
+.mast-cta .pip{width:7px;height:7px;border-radius:50%;background:#7FC08D}
+
+/* ---------- gold ribbon nav ---------- */
+.ribbon{background:var(--gold);position:sticky;top:0;z-index:40;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.ribbon .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 12px}
+.ribbon .wrap::-webkit-scrollbar{display:none}
+.navlink{
+  background:none;border:0;cursor:pointer;white-space:nowrap;
+  padding:13px 14px;font-size:13px;font-weight:700;
+  letter-spacing:.09em;text-transform:uppercase;color:#3A2F06;
+  border-bottom:3px solid transparent;
+}
+.navlink:hover{background:rgba(255,255,255,.28)}
+.navlink[aria-current="page"]{border-bottom-color:#3A2F06;background:rgba(255,255,255,.4)}
+
+/* ---------- pages ---------- */
+.page{display:none}
+.page.on{display:block;animation:rise .32s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .page.on{animation:none}
+  *{transition-duration:.01ms!important}
+}
+
+/* ---------- hero ---------- */
+.hero{background:var(--wash);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;padding-top:52px;padding-bottom:52px}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.5}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);font-weight:700;margin:0 0 10px}
+.hero h1{
+  font-family:var(--display);font-weight:600;letter-spacing:-.02em;
+  font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;max-width:16ch;
+}
+.hero h2{
+  font-family:var(--display);font-weight:600;letter-spacing:-.02em;
+  font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 12px;
+}
+.hero p{margin:0;max-width:52ch;color:var(--ink-2);font-size:17px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+  padding:12px 20px;border-radius:2px;font-weight:700;font-size:14px;
+  border:1.5px solid var(--ink);background:transparent;text-decoration:none;
+}
+.btn:hover{background:rgba(0,0,0,.05)}
+.btn-solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn-solid:hover{background:var(--gold-deep);border-color:var(--gold-deep)}
+
+/* ---------- sections ---------- */
+section{padding:56px 0}
+section.tight{padding-top:0}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:22px}
+.sec-head h3{font-family:var(--display);font-weight:600;font-size:26px;letter-spacing:-.01em;margin:0}
+.sec-head .rule{flex:1;height:1px;background:var(--line)}
+.sec-head .link{font-size:13px;font-weight:700;color:var(--gold-deep);text-decoration:none;white-space:nowrap}
+.sec-head .link:hover{text-decoration:underline}
+
+/* ---------- free-now strip (signature) ---------- */
+.freenow{background:var(--paper);border-bottom:1px solid var(--line)}
+.freenow .wrap{padding-top:22px;padding-bottom:22px}
+.freenow-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.freenow-top h4{font-family:var(--display);font-weight:600;font-size:19px;margin:0}
+.freenow-top .stamp{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.04em}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;cursor:pointer;text-align:left;background:var(--paper);
+  border:1px solid var(--line);border-left:4px solid var(--ink-3);
+  border-radius:2px;padding:9px 14px 9px 12px;min-width:150px;
+}
+.chip:hover{border-color:var(--gold);background:#FFF9E8}
+.chip .s,.chip .t,.chip .n{display:block}
+.chip .s{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink-2)}
+.chip .t{font-family:var(--mono);font-size:15px;font-weight:600;margin-top:2px}
+.chip .n{font-size:12px;color:var(--ink-3)}
+.chip[data-sport="tennis"]{border-left-color:var(--tennis)}
+.chip[data-sport="padel"]{border-left-color:var(--padel)}
+.chip[data-sport="squash"]{border-left-color:var(--squash)}
+
+/* ---------- saturday board ---------- */
+.board{background:var(--board);color:#F5F0E2}
+.board .wrap{padding-top:44px;padding-bottom:44px}
+.board-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.board-head h3{font-family:var(--display);font-weight:600;font-size:clamp(24px,4.4vw,34px);margin:0;color:#FFF}
+.board-head .date{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.board-sub{margin:0 0 26px;color:#B3AB95;font-size:14px;max-width:56ch}
+.board-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px}
+.board-col{background:var(--board);padding:16px;box-shadow:0 0 0 1px var(--board-line)}
+.board-col h5{
+  margin:0 0 12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:700;display:flex;align-items:center;gap:8px;color:#EFE9D8;
+}
+.board-col h5 .dot{width:9px;height:9px;border-radius:2px}
+.fx{border-top:1px solid var(--board-line);padding:9px 0}
+.fx:first-of-type{border-top:0}
+.fx .l1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.fx .who{font-size:14px;font-weight:700;color:#FFF}
+.fx .tm{font-family:var(--mono);font-size:12px;color:var(--gold)}
+.fx .l2{font-size:12px;color:#A79F89;margin-top:2px}
+.board-foot{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#2A2205}
+.btn-gold:hover{background:#DBB539;border-color:#DBB539}
+.btn-ghost{border-color:#6A6250;color:#EFE9D8}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+/* ---------- sport cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{
+  cursor:pointer;text-align:left;background:var(--paper);
+  border:1px solid var(--line);border-radius:3px;overflow:hidden;padding:0;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(80,66,20,.13);border-color:var(--gold)}
+.card .band{height:78px;position:relative}
+.card .band .glyph{position:absolute;inset:0;opacity:.9}
+.card .body{padding:16px 18px 18px}
+.card h4{font-family:var(--display);font-weight:600;font-size:21px;margin:0 0 6px}
+.card p{margin:0 0 12px;font-size:14px;color:var(--ink-2);line-height:1.5}
+.card .go{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep)}
+.card .tagbook{
+  display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+  background:var(--gold-soft);color:#5A4708;padding:3px 7px;border-radius:2px;margin-bottom:9px;
+}
+
+/* ---------- panels ---------- */
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.panel{border:1px solid var(--line);border-radius:3px;background:var(--paper);overflow:hidden}
+.panel h4{
+  margin:0;padding:12px 16px;background:var(--gold-soft);
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#5A4708;
+}
+.panel .inner{padding:6px 16px 14px}
+.match{display:block;text-decoration:none;border-top:1px solid var(--line);padding:11px 0}
+.match:first-child{border-top:0}
+.match-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.comp{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+.when{font-family:var(--mono);font-size:12px;color:var(--gold-deep)}
+.nm{font-size:15px;font-weight:700;display:block;margin-top:3px}
+.venue{margin:2px 0 0;font-size:12.5px;color:var(--ink-3)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{
+  text-align:left;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:700;padding:8px 6px;border-bottom:1px solid var(--line);
+}
+tbody td{padding:8px 6px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-family:var(--mono);font-size:13px;width:38px}
+td.pos,th.pos{width:26px;color:var(--ink-3);font-family:var(--mono);font-size:12px}
+.panel-foot{padding:11px 16px;border-top:1px solid var(--line);background:#FFFDF6}
+.panel-foot a{font-size:13px;font-weight:700;color:var(--gold-deep);text-decoration:none}
+.panel-foot a:hover{text-decoration:underline}
+
+/* ---------- prose / facts ---------- */
+.split{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:start}
+@media (max-width:760px){.split{grid-template-columns:1fr;gap:24px}}
+.prose p{color:var(--ink-2)}
+.prose .lead{font-size:18px;color:var(--ink)}
+.facts{margin:0;border-top:2px solid var(--ink);padding-top:12px}
+.facts dt{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin-top:12px}
+.facts dd{margin:2px 0 0;font-size:15px;font-weight:500}
+
+/* ---------- note flags (for the committee) ---------- */
+.note{
+  border:1px dashed var(--gold-deep);background:#FFFBEC;border-radius:3px;
+  padding:14px 16px;font-size:13.5px;color:#5A4708;line-height:1.5;
+}
+.note b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:5px}
+
+@media (max-width:600px){
+  .mast-cta{display:none}
+  .masthead .wrap{gap:11px}
+  .wordmark .a{font-size:17px}
+}
+footer.site{background:var(--board);color:#9E9782;padding:34px 0;font-size:13px}
+footer.site a{color:var(--gold);text-decoration:none}
+footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px}
+footer.site h6{color:#EFE9D8;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
+footer.site p{margin:0 0 5px}
+</style>
+</head>
+<body>
+
+<!-- ============================ MASTHEAD ============================ -->
+<header class="masthead">
+  <div class="wrap">
+    <svg class="crest" viewBox="0 0 46 52" aria-hidden="true">
+      <path d="M2 2h42v30c0 10-9 15-21 18C11 47 2 42 2 32Z" fill="var(--gold-soft)" stroke="var(--gold-deep)" stroke-width="2"/>
+      <path d="M2 17h42" stroke="var(--gold-deep)" stroke-width="1.5"/>
+      <text x="23" y="14" text-anchor="middle" font-family="Fraunces,serif" font-size="11" font-weight="700" fill="#5A4708">OW</text>
+      <text x="23" y="32" text-anchor="middle" font-family="Fraunces,serif" font-size="9" fill="#5A4708">1902</text>
+    </svg>
+    <div class="wordmark">
+      <span class="a">Old Wilsonians</span>
+      <span class="b">Sports Club &middot; Hayes Hill</span>
+    </div>
+    <div class="spacer"></div>
+    <button class="mast-cta" data-go="book"><span class="pip"></span>Book a court</button>
+  </div>
+</header>
+
+<!-- ============================ RIBBON NAV ============================ -->
+<nav class="ribbon" aria-label="Sections">
+  <div class="wrap">
+    <button class="navlink" data-go="home" aria-current="page">Club</button>
+    <button class="navlink" data-go="book">Book</button>
+    <button class="navlink" data-go="cricket">Cricket</button>
+    <button class="navlink" data-go="football">Football</button>
+    <button class="navlink" data-go="tennis">Tennis</button>
+    <button class="navlink" data-go="padel">Padel</button>
+    <button class="navlink" data-go="squash">Squash</button>
+    <button class="navlink" data-go="netball">Netball</button>
+    <button class="navlink" data-go="upkeep">Upkeep</button>
+  </div>
+</nav>
+
+<!-- ============================ HOME ============================ -->
+<div class="page on" id="page-home">
+
+  <div class="hero">
+    <svg class="hero-art" preserveAspectRatio="none" viewBox="0 0 1200 340" aria-hidden="true">
+      <rect width="1200" height="340" fill="#FAF2DC"/>
+      <circle cx="1010" cy="120" r="150" fill="#F5E8C4"/>
+      <circle cx="1010" cy="120" r="96" fill="#F1E0B2"/>
+    </svg>
+    <div class="wrap">
+      <p class="eyebrow">Six clubs &middot; one ground &middot; est. 1902</p>
+      <h1>Everything at Hayes Hill, in one place.</h1>
+      <p>Cricket, football, tennis, padel, squash and netball share a ground, a bar and a car park at Hayes Hill. They have never shared a website. This is what it would look like if they did.</p>
+      <div class="actions">
+        <button class="btn btn-solid" data-go="book">See what&rsquo;s free today</button>
+        <button class="btn" data-go="join">Join the club</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNATURE: live availability strip -->
+  <div class="freenow">
+    <div class="wrap">
+      <div class="freenow-top">
+        <h4>Free to book right now</h4>
+        <span class="stamp" id="stamp">checking courts&hellip;</span>
+      </div>
+      <div class="chips" id="freenow-chips"></div>
+    </div>
+  </div>
+
+  <!-- SATURDAY BOARD -->
+  <div class="board">
+    <div class="wrap">
+      <div class="board-head">
+        <h3>This Saturday at Hayes Hill</h3>
+        <span class="date">Sat 29 August 2026</span>
+      </div>
+      <p class="board-sub">Every fixture and session across all six clubs, pulled from six different systems and shown on one board.</p>
+      <div class="board-grid">
+
+        <div class="board-col" id="col-cricket">
+          <h5><span class="dot" style="background:var(--cricket)"></span>Cricket</h5>
+          <div class="fx"><div class="l1"><span class="who">1st XI v Bickley Park</span><span class="tm">12:00</span></div><div class="l2">Kent League Div 2 &middot; Home</div></div>
+          <div class="fx"><div class="l1"><span class="who">2nd XI v Holmesdale</span><span class="tm">12:30</span></div><div class="l2">Div 4 &middot; Away</div></div>
+          <div class="fx"><div class="l1"><span class="who">Sunday XI v Chislehurst</span><span class="tm">13:30</span></div><div class="l2">Friendly &middot; Home</div></div>
+        </div>
+
+        <div class="board-col" id="col-football">
+          <h5><span class="dot" style="background:var(--football)"></span>Football</h5>
+          <div class="fx"><div class="l1"><span class="who">1st XI v Old Bromleians</span><span class="tm">14:00</span></div><div class="l2">AFC Div 1 &middot; Home</div></div>
+          <div class="fx"><div class="l1"><span class="who">Vets v Old Salesians</span><span class="tm">10:30</span></div><div class="l2">Veterans League &middot; Away</div></div>
+        </div>
+
+        <div class="board-col" id="col-tennis">
+          <h5><span class="dot" style="background:var(--tennis)"></span>Tennis</h5>
+          <div class="fx"><div class="l1"><span class="who">Junior coaching</span><span class="tm">09:00</span></div><div class="l2">Ages 5&ndash;16 &middot; RAW Tennis</div></div>
+          <div class="fx"><div class="l1"><span class="who">Social tennis</span><span class="tm">14:00</span></div><div class="l2">Turn up and play &middot; courts 1&ndash;3</div></div>
+        </div>
+
+        <div class="board-col" id="col-padel">
+          <h5><span class="dot" style="background:var(--padel)"></span>Padel</h5>
+          <div class="fx"><div class="l1"><span class="who">Beginners taster</span><span class="tm">10:00</span></div><div class="l2">Bats provided &middot; court 1</div></div>
+          <div class="fx"><div class="l1"><span class="who">Americano social</span><span class="tm">16:00</span></div><div class="l2">Both courts &middot; 4 places left</div></div>
+        </div>
+
+        <div class="board-col" id="col-squash">
+          <h5><span class="dot" style="background:var(--squash)"></span>Squash</h5>
+          <div class="fx"><div class="l1"><span class="who">Club night</span><span class="tm">18:00</span></div><div class="l2">All three courts</div></div>
+          <div class="fx"><div class="l1"><span class="who">Box league deadline</span><span class="tm">23:59</span></div><div class="l2">August boxes close</div></div>
+        </div>
+
+        <div class="board-col" id="col-netball">
+          <h5><span class="dot" style="background:var(--netball)"></span>Netball</h5>
+          <div class="fx"><div class="l1"><span class="who">Wilsons Ladies v Beckenham</span><span class="tm">11:00</span></div><div class="l2">Kent League &middot; Away</div></div>
+          <div class="fx"><div class="l1"><span class="who">Back to Netball</span><span class="tm">09:30</span></div><div class="l2">Open session &middot; no experience needed</div></div>
+        </div>
+
+      </div>
+      <div class="board-foot">
+        <button class="btn btn-gold" data-go="book">Book a court for Saturday</button>
+        <button class="btn btn-ghost" data-go="join">Become a member</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPORT CARDS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h3>Our six clubs</h3><span class="rule"></span></div>
+      <div class="cards">
+
+        <button class="card" data-go="cricket">
+          <div class="band" style="background:var(--cricket)"><svg class="glyph" viewBox="0 0 240 78" preserveAspectRatio="none"><ellipse cx="200" cy="39" rx="46" ry="46" fill="rgba(255,255,255,.12)"/><path d="M0 62h240" stroke="rgba(255,255,255,.18)" stroke-width="10"/></svg></div>
+          <div class="body">
+            <h4>Cricket</h4>
+            <p>Four Saturday XIs in the Kent League, 1st XI in Division One. Colts from All Stars to under-17s.</p>
+            <span class="go">Fixtures &amp; results</span>
+          </div>
+        </button>
+
+        <button class="card" data-go="football">
+          <div class="band" style="background:var(--football)"><svg class="glyph" viewBox="0 0 240 78" preserveAspectRatio="none"><rect x="150" y="10" width="80" height="58" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/><circle cx="120" cy="39" r="22" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="4"/></svg></div>
+          <div class="body">
+            <h4>Football</h4>
+            <p>Three Saturday sides and a veterans team in the Amateur Football Combination.</p>
+            <span class="go">Fixtures &amp; tables</span>
+          </div>
+        </button>
+
+        <button class="card" data-go="tennis">
+          <div class="band" style="background:var(--tennis)"><svg class="glyph" viewBox="0 0 240 78" preserveAspectRatio="none"><rect x="40" y="8" width="160" height="62" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3"/><line x1="120" y1="8" x2="120" y2="70" stroke="rgba(255,255,255,.28)" stroke-width="3"/></svg></div>
+          <div class="body">
+            <span class="tagbook">bookable online</span>
+            <h4>Tennis</h4>
+            <p>Seven floodlit courts, Kent and North Kent League teams, and coaching most days of the week.</p>
+            <span class="go">Courts &amp; coaching</span>
+          </div>
+        </button>
+
+        <button class="card" data-go="padel">
+          <div class="band" style="background:var(--padel)"><svg class="glyph" viewBox="0 0 240 78" preserveAspectRatio="none"><rect x="60" y="10" width="120" height="58" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.28)" stroke-width="3"/><line x1="120" y1="10" x2="120" y2="68" stroke="rgba(255,255,255,.28)" stroke-width="3"/><rect x="60" y="10" width="120" height="20" fill="rgba(255,255,255,.06)"/></svg></div>
+          <div class="body">
+            <span class="tagbook">new for 2026</span>
+            <h4>Padel</h4>
+            <p>Two floodlit panoramic courts opening this autumn, with bats to hire and taster sessions every weekend.</p>
+            <span class="go">Courts &amp; taster sessions</span>
+          </div>
+        </button>
+
+        <button class="card" data-go="squash">
+          <div class="band" style="background:var(--squash)"><svg class="glyph" viewBox="0 0 240 78" preserveAspectRatio="none"><rect x="70" y="6" width="100" height="66" fill="rgba(255,255,255,.1)"/><line x1="70" y1="50" x2="170" y2="50" stroke="rgba(255,255,255,.28)" stroke-width="3"/></svg></div>
+          <div class="body">
+            <span class="tagbook">bookable online</span>
+            <h4>Squash</h4>
+            <p>Three glass-backed courts, North West Kent League teams and monthly boxes open to every standard.</p>
+            <span class="go">Leagues &amp; courts</span>
+          </div>
+        </button>
+
+        <button class="card" data-go="netball">
+          <div class="band" style="background:var(--netball)"><svg class="glyph" viewBox="0 0 240 78" preserveAspectRatio="none"><circle cx="120" cy="12" r="26" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="4"/><path d="M0 55h240" stroke="rgba(255,255,255,.16)" stroke-width="8"/></svg></div>
+          <div class="body">
+            <h4>Netball</h4>
+            <p>Wilsons Ladies play league netball, with summer sessions and Back to Netball for returning players.</p>
+            <span class="go">Teams &amp; sessions</span>
+          </div>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="note">
+        <b>Prototype note for the committee</b>
+        Nothing here replaces ClubSpark or Play&#8209;Cricket. This site is the front door: it reads availability and fixtures from the systems each section already uses, and hands the member back to those systems to pay. The club owns the shell; the suppliers keep the money and the card data.
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================ BOOK ============================ -->
+<div class="page" id="page-book">
+
+  <div class="hero">
+    <svg class="hero-art" preserveAspectRatio="none" viewBox="0 0 1200 240" aria-hidden="true">
+      <rect width="1200" height="240" fill="#FAF2DC"/>
+      <g transform="translate(760,0)">
+        <rect x="0" y="0" width="440" height="240" fill="#F5E8C4"/>
+        <g fill="#EADCB0">
+          <rect x="12" y="16" width="96" height="34"/><rect x="122" y="70" width="96" height="34"/>
+          <rect x="232" y="16" width="96" height="34"/><rect x="12" y="124" width="96" height="34"/>
+          <rect x="342" y="70" width="86" height="34"/><rect x="232" y="178" width="96" height="34"/>
+          <rect x="122" y="178" width="96" height="34"/><rect x="342" y="124" width="86" height="34"/>
+        </g>
+        <g stroke="#E6D5A2" stroke-width="2">
+          <path d="M110 0v240M220 0v240M330 0v240"/>
+          <path d="M0 62h440M0 116h440M0 170h440M0 224h440"/>
+        </g>
+      </g>
+    </svg>
+    <div class="wrap" style="padding-top:40px;padding-bottom:36px">
+      <p class="eyebrow">One sheet &middot; three sports</p>
+      <h2>Book a court</h2>
+      <p>Tennis, padel and squash on a single booking sheet. Pick a slot and you carry straight through to the club&rsquo;s booking system to pay.</p>
+    </div>
+  </div>
+
+  <section style="padding-bottom:0;padding-top:34px">
+    <div class="wrap">
+
+      <div class="statusrow">
+        <div class="statusbar" id="statusbar"></div>
+        <button class="scen" id="scen"><span class="k">Demo</span><span id="scen-label">Everything working</span></button>
+      </div>
+
+      <div class="datestrip" id="datestrip" role="tablist" aria-label="Choose a date"></div>
+
+      <div class="sheet-bar">
+        <div class="filters" role="group" aria-label="Filter by sport">
+          <button class="filt on" data-filter="all">All courts</button>
+          <button class="filt" data-filter="tennis">Tennis</button>
+          <button class="filt" data-filter="padel">Padel</button>
+          <button class="filt" data-filter="squash">Squash</button>
+        </div>
+        <div class="legend">
+          <span><i class="sw free"></i>Free</span>
+          <span><i class="sw taken"></i>Booked</span>
+          <span><i class="sw club"></i>Club session</span>
+        </div>
+      </div>
+
+      <div class="sheet-scroll">
+        <div class="sheet" id="sheet"></div>
+      </div>
+      <p class="sheet-hint">Scroll sideways to see every court. Prices shown are per court per hour.</p>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h3>Sessions you can book</h3><span class="rule"></span></div>
+      <div class="sessions" id="sessions"></div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="note">
+        <b>How the handoff works</b>
+        Free slots on this sheet come from the systems the sections already run: tennis and padel sit on the club&rsquo;s LTA&nbsp;/&nbsp;ClubSpark venue registration, squash on the club&rsquo;s own sheet. Pressing <em>Book</em> opens that supplier with the court, date and time already filled in &mdash; the payment, the gate PIN and the refund all stay with them. If a supplier is unreachable the slot shows as <em>Check on ClubSpark</em> rather than guessing.
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================ BOOKING DRAWER ============================ -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-modal="true" role="dialog" aria-labelledby="dr-title">
+  <button class="drawer-x" id="drawer-x" aria-label="Close">&times;</button>
+  <p class="dr-eyebrow" id="dr-sport">Tennis</p>
+  <h3 id="dr-title">Court 2</h3>
+  <p class="dr-when" id="dr-when">Saturday 29 August &middot; 18:00&ndash;19:00</p>
+
+  <dl class="dr-prices" id="dr-prices"></dl>
+
+  <div class="dr-rules" id="dr-rules"></div>
+
+  <a class="btn btn-solid dr-go" id="dr-go" href="#" target="_blank" rel="noopener">Book on ClubSpark</a>
+  <p class="dr-url" id="dr-url"></p>
+  <p class="dr-small">You will be asked to sign in with your LTA or ClubSpark account. Payment is taken by the booking system, not by this website.</p>
+</aside>
+
+<style>
+/* ---------- date strip ---------- */
+.datestrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:18px}
+.datestrip::-webkit-scrollbar{display:none}
+.dbtn{
+  flex:0 0 auto;cursor:pointer;background:var(--paper);border:1px solid var(--line);
+  border-radius:3px;padding:9px 14px;text-align:center;min-width:74px;line-height:1.25;
+}
+.dbtn .d1{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:700;display:block}
+.dbtn .d2{font-family:var(--mono);font-size:16px;font-weight:600;display:block}
+.dbtn:hover{border-color:var(--gold)}
+.dbtn.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.dbtn.on .d1{color:var(--gold)}
+
+/* ---------- sheet controls ---------- */
+.sheet-bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filt{
+  cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:100px;
+  padding:6px 14px;font-size:13px;font-weight:700;color:var(--ink-2);
+}
+.filt:hover{border-color:var(--gold)}
+.filt.on{background:var(--gold-soft);border-color:var(--gold-deep);color:#5A4708}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink-2);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:2px;display:inline-block}
+.sw.free{background:var(--free-bg);border:1px solid var(--free)}
+.sw.taken{background:var(--taken);border:1px solid var(--line)}
+.sw.club{background:var(--gold-soft);border:1px solid var(--gold-deep)}
+
+/* ---------- the sheet ---------- */
+.sheet-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:3px;background:var(--paper)}
+.sheet{display:grid;min-width:100%}
+.hcell{
+  position:sticky;top:0;z-index:3;background:var(--paper);
+  border-bottom:1px solid var(--line);border-left:1px solid var(--line);
+  padding:9px 8px;text-align:center;
+}
+.hcell .cn{font-size:13px;font-weight:700;display:block;line-height:1.2}
+.hcell .cs{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;display:block;margin-top:2px}
+.hcell.corner{position:sticky;left:0;z-index:5;border-left:0}
+.tcell{
+  position:sticky;left:0;z-index:2;background:var(--paper);
+  border-bottom:1px solid var(--line);border-right:1px solid var(--line);
+  font-family:var(--mono);font-size:12px;color:var(--ink-3);
+  padding:0 8px;display:flex;align-items:center;justify-content:flex-end;min-width:62px;
+}
+.slot{
+  border:0;border-bottom:1px solid var(--line);border-left:1px solid var(--line);
+  min-width:96px;height:46px;padding:0;background:var(--taken);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11.5px;color:var(--ink-3);text-align:center;line-height:1.2;
+}
+.slot.free{
+  background:var(--free-bg);cursor:pointer;color:var(--free);
+  font-family:var(--mono);font-size:12px;font-weight:600;
+}
+.slot.free:hover{background:#D8E9D9;box-shadow:inset 0 0 0 2px var(--free)}
+.slot.club{background:var(--gold-soft);color:#5A4708;font-weight:700;font-size:11px;cursor:pointer}
+.slot.club:hover{box-shadow:inset 0 0 0 2px var(--gold-deep)}
+.slot.shut{background:repeating-linear-gradient(135deg,#F4EFE2,#F4EFE2 5px,#EDE6D4 5px,#EDE6D4 10px);color:var(--ink-3)}
+.sheet-hint{font-size:12.5px;color:var(--ink-3);margin:10px 0 0}
+
+/* ---------- feed status ---------- */
+.statusrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.statusbar{display:flex;flex-wrap:wrap;gap:16px}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2)}
+.st b{font-weight:700;color:var(--ink)}
+.st i{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.st-live i{background:#3F8B52}
+.st-stale i{background:#C9A227}
+.st-down i{background:#B3452F}
+.st-down{color:#8E3624}
+.scen{
+  cursor:pointer;background:var(--paper);border:1px dashed var(--gold-deep);border-radius:100px;
+  padding:6px 14px;font-size:12.5px;font-weight:700;color:#5A4708;display:inline-flex;gap:8px;align-items:center;
+}
+.scen:hover{background:#FFF6DC}
+.scen .k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.slot.down{
+  background:#FBEFEA;color:#8E3624;font-size:11px;font-weight:700;
+  text-decoration:none;cursor:pointer;
+}
+.slot.down:hover{background:#F6E1D8}
+.board-fail{border-top:1px solid var(--board-line);padding:12px 0;color:#D6A08E;font-size:13px;line-height:1.5}
+.board-fail b{display:block;color:#F0C4B4;font-size:13.5px;margin-bottom:3px}
+.board-fail a{color:var(--gold)}
+
+/* ---------- sessions ---------- */
+.sessions{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.sess{border:1px solid var(--line);border-left:4px solid var(--ink-3);border-radius:3px;padding:15px 16px;background:var(--paper)}
+.sess[data-sport="tennis"]{border-left-color:var(--tennis)}
+.sess[data-sport="padel"]{border-left-color:var(--padel)}
+.sess[data-sport="squash"]{border-left-color:var(--squash)}
+.sess .s{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink-3)}
+.sess h5{font-family:var(--display);font-weight:600;font-size:18px;margin:4px 0 4px}
+.sess .w{font-family:var(--mono);font-size:12.5px;color:var(--gold-deep);margin:0 0 8px}
+.sess p{margin:0 0 12px;font-size:13.5px;color:var(--ink-2)}
+.sess .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sess .price{font-family:var(--mono);font-size:13px;font-weight:600}
+.mini{
+  cursor:pointer;border:1.5px solid var(--ink);background:transparent;border-radius:2px;
+  padding:7px 13px;font-size:12.5px;font-weight:700;
+}
+.mini:hover{background:var(--ink);color:var(--paper)}
+.sess .left{font-size:12px;color:var(--free);font-weight:700}
+.sess .full{font-size:12px;color:var(--ink-3);font-weight:700}
+
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(34,31,24,.45);z-index:60}
+.drawer{
+  position:fixed;z-index:70;right:0;top:0;bottom:0;width:min(400px,100%);
+  background:var(--paper);border-left:1px solid var(--line);
+  padding:26px 26px 34px;overflow-y:auto;box-shadow:-10px 0 40px rgba(60,48,10,.2);
+}
+@media (max-width:520px){
+  .drawer{top:auto;width:100%;border-left:0;border-top:2px solid var(--gold);max-height:86vh;border-radius:8px 8px 0 0}
+}
+.drawer-x{position:absolute;top:12px;right:14px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--ink-3)}
+.drawer-x:hover{color:var(--ink)}
+.dr-eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold-deep);margin:0 0 6px}
+.drawer h3{font-family:var(--display);font-weight:600;font-size:28px;margin:0 0 4px}
+.dr-when{font-family:var(--mono);font-size:13px;color:var(--ink-2);margin:0 0 20px}
+.dr-prices{margin:0 0 18px;border-top:2px solid var(--ink);padding-top:4px}
+.dr-prices div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.dr-prices dt{font-size:14px}
+.dr-prices dd{margin:0;font-family:var(--mono);font-size:14px;font-weight:600}
+.dr-rules{font-size:13px;color:var(--ink-2);margin-bottom:20px}
+.dr-rules li{margin-bottom:5px}
+.dr-rules ul{padding-left:18px;margin:0}
+.dr-go{width:100%;justify-content:center;margin-bottom:10px;text-decoration:none}
+.dr-url{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);word-break:break-all;margin:0 0 14px;line-height:1.5}
+.dr-small{font-size:12px;color:var(--ink-3);margin:0;line-height:1.5}
+</style>
+
+<!-- ============================ CRICKET ============================ -->
+<div class="page" id="page-cricket">
+  <div class="hero">
+    <svg class="hero-art" preserveAspectRatio="none" viewBox="0 0 1200 260" aria-hidden="true">
+      <rect width="1200" height="260" fill="#EEF3E6"/><ellipse cx="600" cy="300" rx="620" ry="230" fill="#E3EDD6"/>
+      <rect x="560" y="120" width="80" height="140" fill="#D9C9A0"/>
+    </svg>
+    <div class="wrap" style="padding-top:44px;padding-bottom:40px">
+      <p class="eyebrow">Old Wilsonians Cricket Club</p>
+      <h2>Cricket at Hayes Hill</h2>
+      <p>Four Saturday XIs in the Kent League with the 1st XI in Division One, a 5th XI for friendlies, a Sunday Development League side, and colts running ECB All Stars and Dynamos through to under&#8209;17s.</p>
+      <div class="actions"><button class="btn btn-solid" data-go="join">Play for us</button><button class="btn" data-go="book">Book the nets</button></div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap"><div class="panels">
+      <div class="panel">
+        <h4>Next fixtures</h4>
+        <div class="inner">
+          <div class="match"><div class="match-top"><span class="comp">Kent League Div 1</span><span class="when">Sat 29 Aug &middot; 12:00</span></div><span class="nm">1st XI v Bickley Park</span><p class="venue">Hayes Hill &middot; Home</p></div>
+          <div class="match"><div class="match-top"><span class="comp">Kent League Div 4</span><span class="when">Sat 29 Aug &middot; 12:30</span></div><span class="nm">2nd XI v Holmesdale</span><p class="venue">Holmesdale CC &middot; Away</p></div>
+          <div class="match"><div class="match-top"><span class="comp">Sunday friendly</span><span class="when">Sun 30 Aug &middot; 13:30</span></div><span class="nm">Sunday XI v Chislehurst &amp; Sidcup</span><p class="venue">Hayes Hill &middot; Home</p></div>
+        </div>
+        <div class="panel-foot"><a href="https://oldwilsonians.play-cricket.com/Matches" target="_blank" rel="noopener">All fixtures on Play-Cricket</a></div>
+      </div>
+      <div class="panel">
+        <h4>Kent League Division 1</h4>
+        <div class="inner">
+          <table>
+            <thead><tr><th class="pos">#</th><th>Club</th><th class="n">P</th><th class="n">W</th><th class="n">Pts</th></tr></thead>
+            <tbody>
+              <tr><td class="pos">1</td><td>Bickley Park</td><td class="n">17</td><td class="n">12</td><td class="n">352</td></tr>
+              <tr><td class="pos">2</td><td><b>Old Wilsonians</b></td><td class="n">17</td><td class="n">11</td><td class="n">338</td></tr>
+              <tr><td class="pos">3</td><td>Beckenham II</td><td class="n">17</td><td class="n">10</td><td class="n">311</td></tr>
+              <tr><td class="pos">4</td><td>Sevenoaks Vine II</td><td class="n">17</td><td class="n">8</td><td class="n">276</td></tr>
+              <tr><td class="pos">5</td><td>Hayes CC</td><td class="n">17</td><td class="n">7</td><td class="n">254</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-foot"><a href="#">Full table and results</a></div>
+      </div>
+    </div></div>
+  </section>
+</div>
+
+<!-- ============================ FOOTBALL ============================ -->
+<div class="page" id="page-football">
+  <div class="hero">
+    <svg class="hero-art" preserveAspectRatio="none" viewBox="0 0 1200 260" aria-hidden="true">
+      <rect width="1200" height="260" fill="#E8EFF4"/>
+      <g stroke="#D3E1EA" stroke-width="4" fill="none"><rect x="120" y="30" width="960" height="200"/><circle cx="600" cy="130" r="70"/><path d="M600 30v200"/></g>
+    </svg>
+    <div class="wrap" style="padding-top:44px;padding-bottom:40px">
+      <p class="eyebrow">Old Wilsonians Football Club</p>
+      <h2>Football at Hayes Hill</h2>
+      <p>Three Saturday sides and a veterans team in the Amateur Football Combination, playing on the top pitches from September to April.</p>
+      <div class="actions"><button class="btn btn-solid" data-go="join">Join a team</button></div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap"><div class="panels">
+      <div class="panel">
+        <h4>Season opens</h4>
+        <div class="inner">
+          <div class="match"><div class="match-top"><span class="comp">AFC Division 1</span><span class="when">Sat 29 Aug &middot; 14:00</span></div><span class="nm">1st XI v Old Bromleians</span><p class="venue">Hayes Hill &middot; Home</p></div>
+          <div class="match"><div class="match-top"><span class="comp">Veterans League</span><span class="when">Sat 29 Aug &middot; 10:30</span></div><span class="nm">Vets v Old Salesians</span><p class="venue">Bellingham &middot; Away</p></div>
+          <div class="match"><div class="match-top"><span class="comp">AFC Division 5</span><span class="when">Sat 5 Sep &middot; 14:00</span></div><span class="nm">2nd XI v Old Actonians III</span><p class="venue">Hayes Hill &middot; Home</p></div>
+        </div>
+        <div class="panel-foot"><a href="#">All fixtures on FA Full-Time</a></div>
+      </div>
+      <div class="panel">
+        <h4>Pre-season form</h4>
+        <div class="inner">
+          <table>
+            <thead><tr><th>Match</th><th class="n">Result</th></tr></thead>
+            <tbody>
+              <tr><td>v Old Parkonians</td><td class="n">3&ndash;1 W</td></tr>
+              <tr><td>v Bromley Green</td><td class="n">2&ndash;2 D</td></tr>
+              <tr><td>v Old Elthamians</td><td class="n">0&ndash;2 L</td></tr>
+              <tr><td>v Beckenham Town Res</td><td class="n">4&ndash;0 W</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-foot"><a href="#">Match reports</a></div>
+      </div>
+    </div></div>
+  </section>
+</div>
+
+<!-- ============================ TENNIS ============================ -->
+<div class="page" id="page-tennis">
+  <div class="hero">
+    <svg class="hero-art" preserveAspectRatio="none" viewBox="0 0 1200 260" aria-hidden="true">
+      <rect width="1200" height="260" fill="#F6EDE6"/>
+      <g stroke="#E7D3C6" stroke-width="4" fill="none"><rect x="200" y="30" width="800" height="200"/><path d="M600 30v200M200 130h800"/></g>
+    </svg>
+    <div class="wrap" style="padding-top:44px;padding-bottom:40px">
+      <p class="eyebrow">Old Wilsonians Tennis Club</p>
+      <h2>Tennis at Hayes Hill</h2>
+      <p>Seven floodlit courts &mdash; six carpet and one hard &mdash; open all year, with teams in the Kent and North Kent Leagues, monthly box leagues and coaching most days.</p>
+      <div class="actions"><button class="btn btn-solid" data-go="book">Book a tennis court</button><button class="btn" data-go="join">Join the tennis club</button></div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap"><div class="panels">
+      <div class="panel">
+        <h4>This week on court</h4>
+        <div class="inner">
+          <div class="match"><div class="match-top"><span class="comp">Junior coaching</span><span class="when">Sat 29 Aug &middot; 09:00</span></div><span class="nm">Group coaching, ages 5&ndash;16</span><p class="venue">All four courts &middot; rackets provided</p></div>
+          <div class="match"><div class="match-top"><span class="comp">Social tennis</span><span class="when">Sat 29 Aug &middot; 14:00</span></div><span class="nm">Open session &mdash; turn up and play</span><p class="venue">Courts 1&ndash;3 &middot; members and guests</p></div>
+          <div class="match"><div class="match-top"><span class="comp">Club night</span><span class="when">Wed 2 Sep &middot; 18:30</span></div><span class="nm">Mixed doubles under floodlights</span><p class="venue">All courts</p></div>
+        </div>
+        <div class="panel-foot"><a href="#">Full court calendar</a></div>
+      </div>
+      <div class="panel">
+        <h4>August box league &middot; Box A</h4>
+        <div class="inner">
+          <table>
+            <thead><tr><th class="pos">#</th><th>Player</th><th class="n">P</th><th class="n">W</th><th class="n">Pts</th></tr></thead>
+            <tbody>
+              <tr><td class="pos">1</td><td>C. Whitfield</td><td class="n">5</td><td class="n">5</td><td class="n">15</td></tr>
+              <tr><td class="pos">2</td><td>R. Nayar</td><td class="n">5</td><td class="n">4</td><td class="n">12</td></tr>
+              <tr><td class="pos">3</td><td>S. Doherty</td><td class="n">5</td><td class="n">3</td><td class="n">9</td></tr>
+              <tr><td class="pos">4</td><td>A. Bell</td><td class="n">5</td><td class="n">2</td><td class="n">7</td></tr>
+              <tr><td class="pos">5</td><td>M. Cardoso</td><td class="n">5</td><td class="n">1</td><td class="n">4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-foot"><a href="#">All boxes and how it works</a></div>
+      </div>
+    </div></div>
+  </section>
+  <section class="tight">
+    <div class="wrap split">
+      <div class="prose">
+        <div class="sec-head"><h3>Joining the tennis club</h3><span class="rule"></span></div>
+        <p class="lead">Seven floodlit courts mean tennis carries on through the winter, not just the summer.</p>
+        <p>There are no court fees for members and balls come with the annual subscription. Floodlights run on courtside coin meters at &pound;8 an hour, which is the one part of the experience a booking system could quietly remove.</p>
+        <p>The box league runs monthly and is the easiest way to get regular matches at your own standard. Coaching for juniors and adults is run on site by RAW Tennis.</p>
+      </div>
+      <dl class="facts">
+        <dt>Courts</dt><dd>Six carpet, one hard &mdash; all floodlit</dd>
+        <dt>Member court fee</dt><dd>Free, balls included</dd>
+        <dt>Floodlights</dt><dd>&pound;8 per hour, coin meter</dd>
+        <dt>Leagues</dt><dd>Kent and North Kent</dd>
+        <dt>Coaching</dt><dd>RAW Tennis, on site</dd>
+        <dt>Booked through</dt><dd>ClubSpark</dd>
+      </dl>
+    </div>
+  </section>
+</div>
+
+<!-- ============================ PADEL ============================ -->
+<div class="page" id="page-padel">
+  <div class="hero">
+    <svg class="hero-art" preserveAspectRatio="none" viewBox="0 0 1200 260" aria-hidden="true">
+      <rect width="1200" height="260" fill="#E6F0F0"/>
+      <rect x="330" y="26" width="540" height="208" fill="#D6E7E7" stroke="#BCD8D8" stroke-width="5"/>
+      <rect x="330" y="26" width="540" height="70" fill="#CEE2E2"/>
+      <path d="M600 26v208" stroke="#BCD8D8" stroke-width="5"/>
+    </svg>
+    <div class="wrap" style="padding-top:44px;padding-bottom:40px">
+      <p class="eyebrow">New for 2026</p>
+      <h2>Padel at Hayes Hill</h2>
+      <p>Two floodlit panoramic courts behind the tennis pavilion, opening this autumn. Bats to hire at the bar, taster sessions every weekend and no experience needed to start.</p>
+      <div class="actions"><button class="btn btn-solid" data-go="book">Book a padel court</button><button class="btn" data-go="join">Taster sessions</button></div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap"><div class="panels">
+      <div class="panel">
+        <h4>Opening weekend</h4>
+        <div class="inner">
+          <div class="match"><div class="match-top"><span class="comp">Taster</span><span class="when">Sat 29 Aug &middot; 10:00</span></div><span class="nm">Beginners taster, 45 minutes</span><p class="venue">Court 1 &middot; bats provided &middot; &pound;5</p></div>
+          <div class="match"><div class="match-top"><span class="comp">Social</span><span class="when">Sat 29 Aug &middot; 16:00</span></div><span class="nm">Americano &mdash; rotating partners</span><p class="venue">Both courts &middot; four places left</p></div>
+          <div class="match"><div class="match-top"><span class="comp">Coaching</span><span class="when">Sun 30 Aug &middot; 11:00</span></div><span class="nm">Group lesson with Gary M.</span><p class="venue">Court 2 &middot; max six players</p></div>
+        </div>
+        <div class="panel-foot"><a href="#">All padel sessions</a></div>
+      </div>
+      <div class="panel">
+        <h4>What it costs</h4>
+        <div class="inner">
+          <table>
+            <thead><tr><th>Who</th><th class="n">Per court/hr</th></tr></thead>
+            <tbody>
+              <tr><td>Padel or tennis member</td><td class="n">&pound;12</td></tr>
+              <tr><td>Other section member</td><td class="n">&pound;16</td></tr>
+              <tr><td>Non-member peak</td><td class="n">&pound;28</td></tr>
+              <tr><td>Non-member off-peak</td><td class="n">&pound;20</td></tr>
+              <tr><td>Bat hire, per bat</td><td class="n">&pound;3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-foot"><a href="#">Membership options</a></div>
+      </div>
+    </div></div>
+  </section>
+  <section class="tight">
+    <div class="wrap split">
+      <div class="prose">
+        <div class="sec-head"><h3>New to padel?</h3><span class="rule"></span></div>
+        <p class="lead">It is played in fours on an enclosed court about a third the size of a tennis court, with the walls in play.</p>
+        <p>Serving is underarm and rallies start quickly, so most people can hold a game in their first hour. If you have never picked up a bat, book the Saturday taster rather than a court &mdash; bats and balls are included and someone will show you the rules.</p>
+      </div>
+      <dl class="facts">
+        <dt>Courts</dt><dd>Two floodlit panoramic</dd>
+        <dt>Opening</dt><dd>October 2026</dd>
+        <dt>Open</dt><dd>8:00am &ndash; 10:00pm, seven days</dd>
+        <dt>Booking window</dt><dd>Members 14 days, guests 7</dd>
+        <dt>Booked through</dt><dd>Same sheet as tennis</dd>
+      </dl>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
+      <div class="note">
+        <b>Open question for the committee</b>
+        This prototype assumes padel is registered under the club&rsquo;s existing LTA venue and appears on the tennis booking sheet, with its own membership tier. If the courts are set up as a separate venue or run on Playtomic instead, the sheet still works &mdash; only the handoff link changes.
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================ SQUASH ============================ -->
+<div class="page" id="page-squash">
+  <div class="hero">
+    <svg class="hero-art" preserveAspectRatio="none" viewBox="0 0 1200 260" aria-hidden="true">
+      <rect width="1200" height="260" fill="#EFEBF3"/>
+      <rect x="380" y="20" width="440" height="220" fill="#E4DDEC"/>
+      <path d="M380 180h440" stroke="#D2C7E0" stroke-width="5"/><path d="M600 180v60" stroke="#D2C7E0" stroke-width="5"/>
+    </svg>
+    <div class="wrap" style="padding-top:44px;padding-bottom:40px">
+      <p class="eyebrow">Old Wilsonians Squash Club</p>
+      <h2>Squash at Hayes Hill</h2>
+      <p>Three glass&#8209;backed courts, teams in the North West Kent League and monthly box leagues that anyone can enter at any standard.</p>
+      <div class="actions"><button class="btn btn-solid" data-go="book">Book a squash court</button><button class="btn" data-go="join">Enter a box</button></div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap"><div class="panels">
+      <div class="panel">
+        <h4>League fixtures</h4>
+        <div class="inner">
+          <div class="match"><div class="match-top"><span class="comp">NWK Division 2</span><span class="when">Tue 1 Sep &middot; 19:00</span></div><span class="nm">1st team v Dartford</span><p class="venue">Hayes Hill &middot; Home</p></div>
+          <div class="match"><div class="match-top"><span class="comp">NWK Division 4</span><span class="when">Thu 3 Sep &middot; 19:15</span></div><span class="nm">2nd team v Sidcup B</span><p class="venue">Sidcup SC &middot; Away</p></div>
+          <div class="match"><div class="match-top"><span class="comp">Racketball</span><span class="when">Mon 7 Sep &middot; 19:00</span></div><span class="nm">Racketball team v Bexley</span><p class="venue">Hayes Hill &middot; Home</p></div>
+        </div>
+        <div class="panel-foot"><a href="#">League tables</a></div>
+      </div>
+      <div class="panel">
+        <h4>August boxes &middot; Box 1</h4>
+        <div class="inner">
+          <table>
+            <thead><tr><th class="pos">#</th><th>Player</th><th class="n">P</th><th class="n">W</th><th class="n">Pts</th></tr></thead>
+            <tbody>
+              <tr><td class="pos">1</td><td>J. Okafor</td><td class="n">4</td><td class="n">4</td><td class="n">18</td></tr>
+              <tr><td class="pos">2</td><td>D. Hollis</td><td class="n">4</td><td class="n">3</td><td class="n">14</td></tr>
+              <tr><td class="pos">3</td><td>T. Reilly</td><td class="n">4</td><td class="n">2</td><td class="n">11</td></tr>
+              <tr><td class="pos">4</td><td>G. Patel</td><td class="n">4</td><td class="n">1</td><td class="n">7</td></tr>
+              <tr><td class="pos">5</td><td>N. Aubrey</td><td class="n">4</td><td class="n">0</td><td class="n">3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-foot"><a href="#">Enter September boxes</a></div>
+      </div>
+    </div></div>
+  </section>
+</div>
+
+<!-- ============================ NETBALL ============================ -->
+<div class="page" id="page-netball">
+  <div class="hero">
+    <svg class="hero-art" preserveAspectRatio="none" viewBox="0 0 1200 260" aria-hidden="true">
+      <rect width="1200" height="260" fill="#F5EBED"/>
+      <g stroke="#E7D3D8" stroke-width="4" fill="none"><rect x="240" y="24" width="720" height="212"/><circle cx="600" cy="130" r="60"/><path d="M240 90h130M830 90h130"/></g>
+    </svg>
+    <div class="wrap" style="padding-top:44px;padding-bottom:40px">
+      <p class="eyebrow">Wilsons Ladies Netball Club</p>
+      <h2>Netball at Hayes Hill</h2>
+      <p>League netball on Saturday mornings, summer sessions on the outdoor courts and Back to Netball for anyone returning after a break.</p>
+      <div class="actions"><button class="btn btn-solid" data-go="join">Come to a session</button></div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap"><div class="panels">
+      <div class="panel">
+        <h4>Next up</h4>
+        <div class="inner">
+          <div class="match"><div class="match-top"><span class="comp">Kent League</span><span class="when">Sat 29 Aug &middot; 11:00</span></div><span class="nm">Wilsons Ladies v Beckenham</span><p class="venue">Langley Park &middot; Away</p></div>
+          <div class="match"><div class="match-top"><span class="comp">Open session</span><span class="when">Sat 29 Aug &middot; 09:30</span></div><span class="nm">Back to Netball</span><p class="venue">Outdoor courts &middot; no experience needed</p></div>
+          <div class="match"><div class="match-top"><span class="comp">Training</span><span class="when">Thu 3 Sep &middot; 19:30</span></div><span class="nm">Squad training</span><p class="venue">Outdoor courts &middot; floodlit</p></div>
+        </div>
+        <div class="panel-foot"><a href="#">Full season calendar</a></div>
+      </div>
+      <div class="panel">
+        <h4>Recent results</h4>
+        <div class="inner">
+          <table>
+            <thead><tr><th>Match</th><th class="n">Result</th></tr></thead>
+            <tbody>
+              <tr><td>v Orpington</td><td class="n">38&ndash;31 W</td></tr>
+              <tr><td>v Sidcup Swifts</td><td class="n">24&ndash;29 L</td></tr>
+              <tr><td>v Bromley Belles</td><td class="n">41&ndash;22 W</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-foot"><a href="#">All results</a></div>
+      </div>
+    </div></div>
+  </section>
+</div>
+
+<!-- ============================ JOIN ============================ -->
+<div class="page" id="page-join">
+  <div class="hero">
+    <svg class="hero-art" preserveAspectRatio="none" viewBox="0 0 1200 240" aria-hidden="true"><rect width="1200" height="240" fill="#FAF2DC"/><circle cx="200" cy="200" r="180" fill="#F3E4B8"/></svg>
+    <div class="wrap" style="padding-top:44px;padding-bottom:40px">
+      <p class="eyebrow">Membership</p>
+      <h2>Join Old Wilsonians</h2>
+      <p>One membership, one payment, one login. Choose a home section and add court access for the racket sports if you want it.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="cards">
+        <div class="card" style="cursor:default"><div class="band" style="background:var(--cricket)"></div><div class="body"><h4>Playing member</h4><p>Cricket, football or netball. Match fees paid per game.</p><span class="go">&pound;95 per season</span></div></div>
+        <div class="card" style="cursor:default"><div class="band" style="background:var(--tennis)"></div><div class="body"><h4>Racket member</h4><p>Tennis, squash and padel. Free court booking outside peak.</p><span class="go">&pound;180 per year</span></div></div>
+        <div class="card" style="cursor:default"><div class="band" style="background:var(--padel)"></div><div class="body"><h4>Padel only</h4><p>Two courts, member rates, 14&#8209;day booking window.</p><span class="go">&pound;110 per year</span></div></div>
+        <div class="card" style="cursor:default"><div class="band" style="background:var(--board-2)"></div><div class="body"><h4>Social member</h4><p>Bar, clubhouse and every club event. No playing rights.</p><span class="go">&pound;35 per year</span></div></div>
+      </div>
+      <div style="margin-top:24px" class="note">
+        <b>Prototype note</b>
+        Membership pricing here is illustrative. In a real build these would be ClubSpark membership products with Stripe direct debits behind them, so renewals run themselves and the treasurer keeps one reconciliation.
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ============================ UPKEEP ============================ -->
+<div class="page" id="page-upkeep">
+  <div class="hero">
+    <svg class="hero-art" preserveAspectRatio="none" viewBox="0 0 1200 240" aria-hidden="true">
+      <rect width="1200" height="240" fill="#FAF2DC"/>
+      <g stroke="#EDDFB2" stroke-width="3" fill="none">
+        <path d="M900 40h240M900 90h240M900 140h240M900 190h240"/>
+      </g>
+      <g fill="#F0E2B6"><rect x="900" y="26" width="150" height="28"/><rect x="900" y="126" width="196" height="28"/></g>
+    </svg>
+    <div class="wrap" style="padding-top:44px;padding-bottom:40px">
+      <p class="eyebrow">The question the committee will ask</p>
+      <h2>Who looks after this?</h2>
+      <p>Mostly nobody. Almost everything on this site is read from a system a section already pays for and already updates. Here is every piece of content and who touches it.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="panel" style="max-width:none">
+        <h4>What updates itself</h4>
+        <div class="inner">
+          <table>
+            <thead><tr><th>Content</th><th>Comes from</th><th>Who updates it</th></tr></thead>
+            <tbody>
+              <tr><td>Cricket fixtures, results, tables</td><td>Play-Cricket API</td><td><b>Nobody</b> &mdash; the league enters the result</td></tr>
+              <tr><td>Court availability, all sports</td><td>ClubSpark</td><td><b>Nobody</b> &mdash; members&rsquo; own bookings</td></tr>
+              <tr><td>Football fixtures and tables</td><td>FA Full-Time</td><td><b>Nobody</b> &mdash; the league secretary</td></tr>
+              <tr><td>Coaching courses and prices</td><td>ClubSpark coaching module</td><td>RAW Tennis, as they do now</td></tr>
+              <tr><td>Membership prices and renewals</td><td>ClubSpark membership</td><td>Membership secretary, as now</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="height:20px"></div>
+
+      <div class="panel" style="max-width:none">
+        <h4>What a person has to do</h4>
+        <div class="inner">
+          <table>
+            <thead><tr><th>Job</th><th>How often</th><th>How long</th></tr></thead>
+            <tbody>
+              <tr><td>Post a news item or match report</td><td>Weekly in season</td><td class="n">2 min</td></tr>
+              <tr><td>Swap a photo on a section page</td><td>Once a season</td><td class="n">1 min</td></tr>
+              <tr><td>Change a section&rsquo;s standing text</td><td>Once a season</td><td class="n">5 min</td></tr>
+              <tr><td>Add a new section or sport</td><td>Rarely</td><td class="n">Half a day, developer</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-foot"><a href="#">News posting is three fields: headline, section, text. No HTML, no layout, nothing that can break the page.</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap split">
+      <div class="prose">
+        <div class="sec-head"><h3>If the person who built it disappears</h3><span class="rule"></span></div>
+        <p class="lead">This is a static site. There is no server to patch, no database to back up and no monthly bill that stops the club&rsquo;s website working if it goes unpaid.</p>
+        <p>The whole thing is a folder of files on the club&rsquo;s own hosting, with the source in a repository the club owns. Any web developer can open it and understand it in an afternoon. Nothing about it is specific to one person.</p>
+        <p>The systems holding the money &mdash; ClubSpark, Stripe, the membership records &mdash; are untouched by this project. If the site vanished tomorrow, every booking and every subscription would carry on exactly as it does today.</p>
+      </div>
+      <dl class="facts">
+        <dt>Hosting</dt><dd>Static files, around &pound;0&ndash;5 a month</dd>
+        <dt>Database</dt><dd>None</dd>
+        <dt>Card data held</dt><dd>None &mdash; ClubSpark and Stripe hold it</dd>
+        <dt>If a feed breaks</dt><dd>That panel says so and links out</dd>
+        <dt>Source code</dt><dd>Owned by the club</dd>
+        <dt>Domain</dt><dd>Unchanged, stays with the club</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="note">
+        <b>What still needs deciding</b>
+        Three things a developer cannot decide for the club. Whether padel sits under tennis or stands alone. Whether padel revenue goes to the tennis section or the umbrella club. And who holds the login that can change the site &mdash; ideally two people, not one.
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><h6>Old Wilsonians</h6><p>Hayes Hill, Bromley BR2 7HN</p><p>020 8462 0000</p></div>
+    <div><h6>Book</h6><p><a href="#" data-go="book">Courts and sessions</a></p><p><a href="#" data-go="join">Membership</a></p></div>
+    <div><h6>Sections</h6><p><a href="#" data-go="cricket">Cricket</a> &middot; <a href="#" data-go="football">Football</a> &middot; <a href="#" data-go="netball">Netball</a></p><p><a href="#" data-go="tennis">Tennis</a> &middot; <a href="#" data-go="padel">Padel</a> &middot; <a href="#" data-go="squash">Squash</a></p></div>
+    <div><h6>About</h6><p><a href="#" data-go="upkeep">Who looks after this</a></p></div>
+    <div><h6>Prototype</h6><p>Demonstration only. Bookings shown are sample data and no payment is taken.</p></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------------- routing ---------------- */
+var pages = document.querySelectorAll('.page');
+var navlinks = document.querySelectorAll('.navlink');
+
+function go(id){
+  pages.forEach(function(p){ p.classList.toggle('on', p.id === 'page-' + id); });
+  navlinks.forEach(function(b){
+    if(b.dataset.go === id){ b.setAttribute('aria-current','page'); }
+    else { b.removeAttribute('aria-current'); }
+  });
+  window.scrollTo({top:0, behavior:'instant'});
+}
+document.addEventListener('click', function(e){
+  var t = e.target.closest('[data-go]');
+  if(!t) return;
+  e.preventDefault();
+  go(t.dataset.go);
+});
+
+/* ---------------- data ---------------- */
+var COURTS = [
+  {id:'T1', name:'Court 1', sport:'tennis', sportName:'Tennis carpet'},
+  {id:'T2', name:'Court 2', sport:'tennis', sportName:'Tennis carpet'},
+  {id:'T3', name:'Court 3', sport:'tennis', sportName:'Tennis carpet'},
+  {id:'T4', name:'Court 4', sport:'tennis', sportName:'Tennis carpet'},
+  {id:'T5', name:'Court 5', sport:'tennis', sportName:'Tennis carpet'},
+  {id:'T6', name:'Court 6', sport:'tennis', sportName:'Tennis carpet'},
+  {id:'T7', name:'Court 7', sport:'tennis', sportName:'Tennis hard'},
+  {id:'P1', name:'Padel 1', sport:'padel',  sportName:'Padel'},
+  {id:'P2', name:'Padel 2', sport:'padel',  sportName:'Padel'},
+  {id:'S1', name:'Squash 1', sport:'squash', sportName:'Squash'},
+  {id:'S2', name:'Squash 2', sport:'squash', sportName:'Squash'},
+  {id:'S3', name:'Squash 3', sport:'squash', sportName:'Squash'}
+];
+var SPORT_COLOUR = {tennis:'var(--tennis)', padel:'var(--padel)', squash:'var(--squash)'};
+var START_HOUR = 8, END_HOUR = 22;
+
+/* seven days from Fri 28 Aug 2026 */
+var DAYS = [];
+(function(){
+  var base = new Date(2026, 7, 28);
+  for(var i=0;i<7;i++){
+    var d = new Date(base.getFullYear(), base.getMonth(), base.getDate()+i);
+    DAYS.push(d);
+  }
+})();
+var DAYNAME = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var MONTH = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function iso(d){
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function longDate(d){
+  return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()] + ' ' + d.getDate() + ' ' + MONTH[d.getMonth()];
+}
+function hhmm(h){ return String(h).padStart(2,'0') + ':00'; }
+
+/* recurring club sessions: key = day-of-week + hour + court */
+var CLUB = {
+  '6-9-T1':'Junior coaching','6-9-T2':'Junior coaching','6-9-T3':'Junior coaching','6-9-T4':'Junior coaching',
+  '6-10-P1':'Beginners taster',
+  '6-14-T1':'Social tennis','6-14-T2':'Social tennis','6-14-T3':'Social tennis',
+  '6-16-P1':'Americano social','6-16-P2':'Americano social',
+  '3-18-T1':'Club night','3-18-T2':'Club night','3-18-T3':'Club night','3-18-T4':'Club night',
+  '6-18-S1':'Club night','6-18-S2':'Club night','6-18-S3':'Club night',
+  '2-19-S1':'League match','2-19-S2':'League match','2-19-S3':'League match',
+  '0-11-P2':'Group lesson'
+};
+
+/* deterministic booked-ness so the sheet is stable per date */
+function seeded(key){
+  var h = 2166136261;
+  for(var i=0;i<key.length;i++){ h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return ((h >>> 0) % 1000) / 1000;
+}
+function isPeak(d, h){
+  var wk = (d.getDay() === 0 || d.getDay() === 6);
+  return wk ? (h >= 9 && h < 14) : (h >= 17 && h < 21);
+}
+function slotState(d, court, h){
+  /* supplier unreachable: never guess, say so */
+  var feed = HANDOFF[court.sport].feed;
+  if(scenario.feeds[feed] === 'down'){
+    return {type:'down', label:'Check on ' + HANDOFF[court.sport].name};
+  }
+  /* court 7 resurfaced this week */
+  if(court.id === 'T7' && (d.getDate() === 31 || d.getDate() === 1)){
+    return {type:'shut', label:'Resurfacing'};
+  }
+  /* Saturday evening padel genuinely sells out */
+  if(court.sport === 'padel' && d.getDay() === 6 && h >= 18){
+    return {type:'taken', label:'Booked'};
+  }
+  var club = CLUB[d.getDay() + '-' + h + '-' + court.id];
+  if(club) return {type:'club', label:club};
+  var r = seeded(iso(d) + court.id + h);
+  var chance = isPeak(d,h) ? 0.66 : 0.24;
+  if(h < 10 && d.getDay() > 0 && d.getDay() < 6) chance = 0.10;
+  return r < chance ? {type:'taken', label:'Booked'} : {type:'free', label:'Book'};
+}
+
+var PRICES = {
+  tennis: [
+    ['Member, court only','Free'],
+    ['Floodlights, per hour','&pound;8'],
+    ['Member&rsquo;s guest','&pound;6'],
+    ['Pay &amp; play visitor','&pound;12']
+  ],
+  padel: [
+    ['Padel or racket member','&pound;12'],
+    ['Other section member','&pound;16'],
+    ['Non-member, off-peak','&pound;20'],
+    ['Non-member, peak','&pound;28'],
+    ['Bat hire, each','&pound;3']
+  ],
+  squash: [
+    ['Squash or racket member','Free'],
+    ['Member&rsquo;s guest','&pound;5'],
+    ['Non-member','&pound;10']
+  ]
+};
+var RULES = {
+  tennis: ['Members book up to 14 days ahead, visitors 7.','Balls are provided free as part of the annual subscription.','Floodlights currently run on courtside coin meters &mdash; paying for them at the point of booking would remove the coin box.'],
+  padel: ['All four players must be named at the time of booking.','Bats are collected from the bar and returned the same day.','Cancel free up to 12 hours before; after that the court is charged.'],
+  squash: ['Members book up to 14 days ahead.','Courts are held for 10 minutes, then released.','Racketball is played on the same courts, same fee.']
+};
+var CS = 'https://clubspark.lta.org.uk/oldwilsonianslawntennisclub';
+var HANDOFF = {
+  tennis: {name:'ClubSpark', feed:'clubspark', url:function(d){ return CS + '/Booking/BookByDate#?date=' + iso(d) + '&role=guest'; }},
+  padel:  {name:'ClubSpark', feed:'clubspark', url:function(d){ return CS + '/Booking/BookByDate#?date=' + iso(d) + '&role=guest'; }},
+  squash: {name:'the squash sheet', feed:'squash', url:function(d){ return 'https://www.oldwilsonians.com/squash/booking?date=' + iso(d); }}
+};
+
+/* ---------------- feed state: what happens when a supplier is down ---------------- */
+var SCENARIOS = [
+  {id:'ok',      label:'Everything working',      feeds:{clubspark:'live', playcricket:'live', squash:'live'}, weather:'ok'},
+  {id:'cs-down', label:'ClubSpark unreachable',   feeds:{clubspark:'down', playcricket:'live', squash:'live'}, weather:'ok'},
+  {id:'pc-down', label:'Play-Cricket down',       feeds:{clubspark:'live', playcricket:'down', squash:'live'}, weather:'ok'},
+  {id:'rain',    label:'Saturday rained off',     feeds:{clubspark:'live', playcricket:'stale', squash:'live'}, weather:'rain'}
+];
+var scenario = SCENARIOS[0];
+
+function setScenario(i){
+  scenario = SCENARIOS[i];
+  var lab = document.getElementById('scen-label');
+  if(lab) lab.textContent = scenario.label;
+  drawStatus();
+  drawSheet();
+  drawBoard();
+}
+
+function drawStatus(){
+  var host = document.getElementById('statusbar');
+  if(!host) return;
+  var rows = [
+    ['ClubSpark', 'tennis, padel', scenario.feeds.clubspark],
+    ['Squash sheet', 'squash courts', scenario.feeds.squash],
+    ['Play-Cricket', 'cricket fixtures', scenario.feeds.playcricket]
+  ];
+  host.innerHTML = rows.map(function(r){
+    var word = r[2] === 'live' ? 'up to date' : (r[2] === 'stale' ? 'last checked 40 min ago' : 'not responding');
+    return '<span class="st st-' + r[2] + '"><i></i><b>' + r[0] + '</b> ' + word + '</span>';
+  }).join('');
+}
+
+/* ---------------- date strip ---------------- */
+var activeDay = 1; /* Saturday 29 August */
+var activeFilter = 'all';
+var strip = document.getElementById('datestrip');
+
+DAYS.forEach(function(d, i){
+  var b = document.createElement('button');
+  b.className = 'dbtn' + (i === activeDay ? ' on' : '');
+  b.setAttribute('role','tab');
+  b.setAttribute('aria-selected', i === activeDay ? 'true' : 'false');
+  b.innerHTML = '<span class="d1">' + (i===0 ? 'Today' : DAYNAME[d.getDay()]) + '</span><span class="d2">' + d.getDate() + '</span>';
+  b.addEventListener('click', function(){
+    activeDay = i;
+    strip.querySelectorAll('.dbtn').forEach(function(x, j){
+      x.classList.toggle('on', j === i);
+      x.setAttribute('aria-selected', j === i ? 'true' : 'false');
+    });
+    drawSheet();
+  });
+  strip.appendChild(b);
+});
+
+/* ---------------- filters ---------------- */
+document.querySelectorAll('.filt').forEach(function(f){
+  f.addEventListener('click', function(){
+    activeFilter = f.dataset.filter;
+    document.querySelectorAll('.filt').forEach(function(x){ x.classList.toggle('on', x === f); });
+    drawSheet();
+  });
+});
+
+/* ---------------- the sheet ---------------- */
+var sheet = document.getElementById('sheet');
+
+function visibleCourts(){
+  return activeFilter === 'all' ? COURTS : COURTS.filter(function(c){ return c.sport === activeFilter; });
+}
+
+function drawSheet(){
+  var d = DAYS[activeDay];
+  var cols = visibleCourts();
+  sheet.style.gridTemplateColumns = '62px repeat(' + cols.length + ', minmax(100px, 1fr))';
+  sheet.innerHTML = '';
+
+  var corner = document.createElement('div');
+  corner.className = 'hcell corner';
+  sheet.appendChild(corner);
+
+  cols.forEach(function(c){
+    var h = document.createElement('div');
+    h.className = 'hcell';
+    h.innerHTML = '<span class="cn">' + c.name + '</span><span class="cs" style="color:' + SPORT_COLOUR[c.sport] + '">' + c.sportName + '</span>';
+    sheet.appendChild(h);
+  });
+
+  for(let hr = START_HOUR; hr < END_HOUR; hr++){
+    var t = document.createElement('div');
+    t.className = 'tcell';
+    t.textContent = hhmm(hr);
+    sheet.appendChild(t);
+
+    cols.forEach(function(c){
+      var st = slotState(d, c, hr);
+      var cell;
+      if(st.type === 'down'){
+        cell = document.createElement('a');
+        cell.href = HANDOFF[c.sport].url(d);
+        cell.target = '_blank'; cell.rel = 'noopener';
+      } else if(st.type === 'free' || st.type === 'club'){
+        cell = document.createElement('button');
+        cell.addEventListener('click', function(){ openDrawer(d, c, hr, st); });
+      } else {
+        cell = document.createElement('div');
+      }
+      cell.className = 'slot ' + st.type;
+      cell.textContent = st.type === 'free' ? hhmm(hr) : st.label;
+      if(st.type === 'free'){
+        cell.setAttribute('aria-label', 'Book ' + c.name + ' at ' + hhmm(hr) + ' on ' + longDate(d));
+      }
+      sheet.appendChild(cell);
+    });
+  }
+  drawChips();
+}
+
+/* ---------------- free-now chips on the home page ---------------- */
+function drawChips(){
+  var host = document.getElementById('freenow-chips');
+  if(!host) return;
+  var d = DAYS[0];
+  var out = [];
+  ['tennis','padel','squash'].forEach(function(sp){
+    var found = null, count = 0;
+    for(var hr = 17; hr < END_HOUR && !found; hr++){
+      COURTS.filter(function(c){ return c.sport === sp; }).forEach(function(c){
+        var st = slotState(d, c, hr);
+        if(st.type === 'free'){ if(!found){ found = {court:c, hr:hr}; } }
+      });
+    }
+    if(found){
+      for(var k = found.hr; k < END_HOUR; k++){
+        COURTS.filter(function(c){ return c.sport === sp; }).forEach(function(c){
+          if(slotState(d, c, k).type === 'free') count++;
+        });
+      }
+      out.push({sport:sp, found:found, count:count});
+    }
+  });
+
+  host.innerHTML = '';
+  out.forEach(function(o){
+    var b = document.createElement('button');
+    b.className = 'chip';
+    b.dataset.sport = o.sport;
+    b.innerHTML = '<span class="s">' + o.found.court.sportName + '</span>' +
+                  '<span class="t">' + hhmm(o.found.hr) + ' &middot; ' + o.found.court.name + '</span>' +
+                  '<span class="n">' + o.count + ' slots free this evening</span>';
+    b.addEventListener('click', function(){
+      go('book');
+      activeFilter = o.sport;
+      document.querySelectorAll('.filt').forEach(function(x){ x.classList.toggle('on', x.dataset.filter === o.sport); });
+      activeDay = 0;
+      strip.querySelectorAll('.dbtn').forEach(function(x, j){ x.classList.toggle('on', j === 0); });
+      drawSheet();
+    });
+    host.appendChild(b);
+  });
+
+  var stamp = document.getElementById('stamp');
+  if(stamp){ stamp.textContent = 'live from the booking sheet \u00b7 ' + longDate(DAYS[0]); }
+}
+
+/* ---------------- drawer ---------------- */
+var drawer = document.getElementById('drawer');
+var scrim = document.getElementById('scrim');
+var lastFocus = null;
+
+function openDrawer(d, court, hr, st){
+  lastFocus = document.activeElement;
+  document.getElementById('dr-sport').textContent = court.sportName;
+  document.getElementById('dr-title').textContent = st.type === 'club' ? st.label : court.name;
+  document.getElementById('dr-when').innerHTML = longDate(d) + ' &middot; ' + hhmm(hr) + '&ndash;' + hhmm(hr+1) + (st.type === 'club' ? ' &middot; ' + court.name : '');
+
+  var pl = document.getElementById('dr-prices');
+  pl.innerHTML = '';
+  if(st.type === 'club'){
+    pl.innerHTML = '<div><dt>Session fee</dt><dd>&pound;5</dd></div><div><dt>Places left</dt><dd>4 of 12</dd></div>';
+  } else {
+    PRICES[court.sport].forEach(function(p){
+      var row = document.createElement('div');
+      row.innerHTML = '<dt>' + p[0] + '</dt><dd>' + p[1] + '</dd>';
+      pl.appendChild(row);
+    });
+    if(court.sport === 'padel'){
+      var pk = document.createElement('div');
+      pk.innerHTML = '<dt>This slot is</dt><dd>' + (isPeak(d,hr) ? 'peak' : 'off-peak') + '</dd>';
+      pl.appendChild(pk);
+    }
+  }
+
+  var rl = document.getElementById('dr-rules');
+  rl.innerHTML = '<ul>' + RULES[court.sport].map(function(r){ return '<li>' + r + '</li>'; }).join('') + '</ul>';
+
+  var h = HANDOFF[court.sport];
+  var link = h.url(d);
+  var go_ = document.getElementById('dr-go');
+  go_.textContent = st.type === 'club' ? 'Reserve a place on ' + h.name : 'Book on ' + h.name;
+  go_.href = link;
+  document.getElementById('dr-url').textContent = link;
+
+  scrim.hidden = false;
+  drawer.hidden = false;
+  document.body.style.overflow = 'hidden';
+  document.getElementById('drawer-x').focus();
+}
+function closeDrawer(){
+  scrim.hidden = true;
+  drawer.hidden = true;
+  document.body.style.overflow = '';
+  if(lastFocus) lastFocus.focus();
+}
+document.getElementById('drawer-x').addEventListener('click', closeDrawer);
+scrim.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
+
+/* ---------------- bookable sessions ---------------- */
+var SESSIONS = [
+  {sport:'padel', s:'Padel', t:'Beginners taster', w:'Sat 29 Aug &middot; 10:00 &middot; 45 min', p:'&pound;5', left:'6 places left',
+   d:'Bats and balls provided. The rules take about ten minutes and then you play.'},
+  {sport:'padel', s:'Padel', t:'Americano social', w:'Sat 29 Aug &middot; 16:00 &middot; 2 hr', p:'&pound;10', left:'4 places left',
+   d:'Rotating partners, short games, everyone plays with everyone. Bring a partner or come alone.'},
+  {sport:'tennis', s:'Tennis', t:'Junior coaching', w:'Saturdays &middot; 09:00 &middot; ages 5&ndash;16', p:'&pound;7', left:'Block of 8 from Sept',
+   d:'Grouped by age and stage across all four courts. Rackets provided for beginners.'},
+  {sport:'tennis', s:'Tennis', t:'Wednesday club night', w:'Weds &middot; 18:30 &middot; all courts', p:'Free to members', left:'Turn up',
+   d:'Mixed doubles under floodlights, rotating every four games. No need to book a court.'},
+  {sport:'squash', s:'Squash', t:'September box league', w:'Enters by Sun 31 Aug', p:'&pound;4 per month', left:'Open to all standards',
+   d:'Six players a box, arrange your own games. You are placed by standard and move up or down each month.'},
+  {sport:'padel', s:'Padel', t:'Group lesson with Gary', w:'Sun 30 Aug &middot; 11:00 &middot; 1 hr', p:'&pound;15', left:'2 places left',
+   d:'Small group, maximum six. Serving, the back wall and the basics of positioning.'}
+];
+(function(){
+  var host = document.getElementById('sessions');
+  if(!host) return;
+  SESSIONS.forEach(function(x){
+    var el = document.createElement('div');
+    el.className = 'sess';
+    el.dataset.sport = x.sport;
+    el.innerHTML =
+      '<span class="s">' + x.s + '</span>' +
+      '<h5>' + x.t + '</h5>' +
+      '<p class="w">' + x.w + '</p>' +
+      '<p>' + x.d + '</p>' +
+      '<div class="row"><span class="price">' + x.p + '</span><button class="mini">Book a place</button></div>' +
+      '<p class="left" style="margin:8px 0 0">' + x.left + '</p>';
+    el.querySelector('.mini').addEventListener('click', function(){
+      var d = DAYS[activeDay];
+      var court = COURTS.filter(function(c){ return c.sport === x.sport; })[0];
+      openDrawer(d, court, 10, {type:'club', label:x.t});
+    });
+    host.appendChild(el);
+  });
+})();
+
+/* ---------------- the Saturday board reacts to broken feeds ---------------- */
+var BOARD_ORIG = {};
+['cricket','football','tennis','padel','squash','netball'].forEach(function(k){
+  var el = document.getElementById('col-' + k);
+  if(el) BOARD_ORIG[k] = el.innerHTML;
+});
+function boardFail(key, head, body){
+  var el = document.getElementById('col-' + key);
+  if(!el) return;
+  var h5 = BOARD_ORIG[key].split('</h5>')[0] + '</h5>';
+  el.innerHTML = h5 + '<div class="board-fail"><b>' + head + '</b>' + body + '</div>';
+}
+function drawBoard(){
+  Object.keys(BOARD_ORIG).forEach(function(k){
+    var el = document.getElementById('col-' + k);
+    if(el) el.innerHTML = BOARD_ORIG[k];
+  });
+  if(scenario.feeds.playcricket === 'down'){
+    boardFail('cricket','Fixtures unavailable',
+      'Play-Cricket is not responding. Nothing is guessed here \u2014 <a href="https://oldwilsonians.play-cricket.com/Matches" target="_blank" rel="noopener">check Play-Cricket directly</a>.');
+  }
+  if(scenario.weather === 'rain'){
+    boardFail('cricket','All matches called off','Ground unplayable. Marked off by the groundsman at 08:40, pulled through from Play-Cricket.');
+    boardFail('football','Pitches waterlogged','Both home games postponed. Away side notified.');
+  }
+  if(scenario.feeds.clubspark === 'down'){
+    boardFail('tennis','Court sessions unavailable',
+      'ClubSpark is not responding. <a href="' + CS + '" target="_blank" rel="noopener">Open ClubSpark</a> to see today\u2019s sheet.');
+    boardFail('padel','Court sessions unavailable',
+      'ClubSpark is not responding. <a href="' + CS + '" target="_blank" rel="noopener">Open ClubSpark</a> to see today\u2019s sheet.');
+  }
+}
+
+var scenIdx = 0;
+var scenBtn = document.getElementById('scen');
+if(scenBtn){
+  scenBtn.addEventListener('click', function(){
+    scenIdx = (scenIdx + 1) % SCENARIOS.length;
+    setScenario(scenIdx);
+  });
+}
+
+drawStatus();
+drawSheet();
+drawBoard();
+})();
+</script>
+</body>
+</html>
